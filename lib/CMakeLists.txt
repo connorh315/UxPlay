@@ -166,4 +166,4 @@ endif()
 
 pkg_check_modules(SODIUM REQUIRED libsodium)
 include_directories(${SODIUM_INCLUDE_DIRS})
-target_link_libraries(airplay ${SODIUM_LIBRARIES})
+target_link_libraries(airplay PUBLIC ${SODIUM_LIBRARIES})

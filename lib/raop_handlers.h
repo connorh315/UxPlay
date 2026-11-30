@@ -1130,7 +1130,7 @@ raop_handler_teardown(raop_conn_t *conn,
     data = http_request_get_data(request, &data_len);
     plist_t req_root_node = NULL;
     plist_from_bin(data, data_len, &req_root_node);
-    char * plist_xml;
+    char * plist_xml = NULL;
     uint32_t plist_len;
     plist_to_xml(req_root_node, &plist_xml, &plist_len);
     logger_log(conn->raop->logger, LOGGER_DEBUG, "%s", plist_xml);

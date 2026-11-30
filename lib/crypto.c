@@ -656,7 +656,7 @@ chacha_setup_keys(chacha_ctx_t *ctx,
 #define CHACHA_DEBUG 0
 
 int
-decrypt_chacha(uint8_t *plain, const uint8_t *cipher, uint16_t cipher_len, chacha_ctx_t *chacha_ctx, const void *ad, uint8_t ad_len, uint8_t *tag, uint8_t tag_len)
+decrypt_chacha(uint8_t *plain, const uint8_t *cipher, size_t cipher_len, chacha_ctx_t *chacha_ctx, const void *ad, uint8_t ad_len, uint8_t *tag, uint8_t tag_len)
 {
   EVP_CIPHER_CTX *ctx;
   int len;
@@ -729,7 +729,7 @@ encrypt_chacha(uint8_t *cipher, const uint8_t *plain, size_t plain_len, chacha_c
 {
   EVP_CIPHER_CTX *ctx;
   int len;
-  uint8_t nonce[12];
+  uint8_t nonce[12] = {0};
   memcpy(nonce + 4, &chacha_ctx->encryption_counter, 8);
   chacha_ctx->encryption_counter++;
 

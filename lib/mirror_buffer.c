@@ -131,7 +131,7 @@ void mirror_buffer_decrypt(mirror_buffer_t *mirror_buffer, unsigned char packet_
     }
     else {
         if (decrypt_chacha(output, input, inputLen - 16, mirror_buffer->chacha_ctx, packet_header, 128, input + inputLen - 16, 16)) {
-            printf("ERROR: Failed to decrypt packet");
+            printf("ERROR: Failed to decrypt packet\n");
         }
 
         *input_len -= 16;
